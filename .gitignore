@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+build/
+build-output.txt
+
+# IntelliJ Platform plugin runtime/sandbox (not needed in VCS)
+.intellijPlatform/
+
+# IntelliJ IDEA project files (optional, keep if you want to share settings)
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

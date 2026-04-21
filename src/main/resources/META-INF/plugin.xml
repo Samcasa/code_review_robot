@@ -1,0 +1,43 @@
+<idea-plugin>
+    <id>com.samcasa.codereview</id>
+    <name>Code Review Robot</name>
+    <version>1.0.1</version>
+    <vendor>SamCasa</vendor>
+
+    <description><![CDATA[
+        IntelliJ IDEA plugin for automated code review.
+        Compares your working branch against origin/master using LLM-powered analysis
+        to provide review comments, risk assessment, and improvement suggestions.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Plugin Settings (project-level persistent state) -->
+        <projectService
+            serviceImplementation="com.samcasa.codereview.settings.PluginSettingsState"/>
+
+        <!-- Review Service (project-level) -->
+        <projectService
+            serviceImplementation="com.samcasa.codereview.service.impl.DefaultReviewService"/>
+
+        <!-- Review Tool Window -->
+        <toolWindow
+            id="Code Review"
+            anchor="bottom"
+            factoryClass="com.samcasa.codereview.ui.ReviewToolWindowFactory"
+            icon="AllIcons.Actions.Preview"/>
+
+        <!-- Settings Configurable (project-level) -->
+        <projectConfigurable
+            instance="com.samcasa.codereview.ui.PluginSettingsConfigurable"
+            id="com.samcasa.codereview.settings"
+            displayName="Code Review Robot"
+            nonDefaultProject="true"
+            parentId="tools"/>
+    </extensions>
+
+    <actions>
+        <!-- Actions will be registered here as features are implemented -->
+    </actions>
+</idea-plugin>
